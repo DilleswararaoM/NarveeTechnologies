@@ -3,8 +3,8 @@ package Utils;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
@@ -25,7 +25,7 @@ public class UtilClass {
 	}
 	
 	public void takeScreenShot(String name) throws IOException {
-		//take streenshot every time and store it with different names
+		//take screenshot every time and store it with different names
 		//hear we are using the date format to different ss
 		String date=new SimpleDateFormat("dd-MM-yyyy_HH.mm.ss").format(new Date());
 		String filename=name+"_"+date+".png";
@@ -46,7 +46,7 @@ public class UtilClass {
     public void screenshotsOfFullPage(){
 
     }
-	public void screenshotforfails(io.cucumber.java.Scenario scenario) throws IOException, ClassCastException {
+	public void ScreenShotForFails(io.cucumber.java.Scenario scenario) throws IOException, ClassCastException {
 		String scenarioName =scenario.getName().replaceAll("\\s","_");
 		//String timestamp=String.valueOf(System.currentTimeMillis());
 
@@ -62,27 +62,24 @@ public class UtilClass {
 		//FileUtils.copyFile(filename, new File(filepath));
 	}
 	public void alerts() {
-
-
         try {
-            WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(3));
-            Alert alert=wait.until(ExpectedConditions.alertIsPresent());
+            WebDriverWait wait = new WebDriverWait(driver, 3);
+            Alert alert = wait.until(ExpectedConditions.alertIsPresent());
             alert.accept();
         } catch (TimeoutException e) {
             throw new RuntimeException(e);
         }
     }
-	
-	
-	
-	public WebElement waitforelement(By locator, int timeout, int polling) {
 
+
+
+	public WebElement waitforelement(By locator, int timeout, int polling) {
 		FluentWait<WebDriver> wait = new FluentWait<>(driver)
-				.withTimeout(Duration.ofSeconds(timeout))
-				.pollingEvery(Duration.ofMillis(polling))
+				.withTimeout(timeout, TimeUnit.SECONDS)
+				.pollingEvery(polling, TimeUnit.MILLISECONDS)
 				.ignoring(NoSuchElementException.class);
 
-		return wait.until(new Function<WebDriver, WebElement>() { 
+		return wait.until(new Function<WebDriver, WebElement>() {
 			public WebElement apply(WebDriver driver) {
 				WebElement element = driver.findElement(locator);
 				if (element.isDisplayed()) {
@@ -94,8 +91,8 @@ public class UtilClass {
 	}
 	
 	public void elementvisibility(WebElement webelement) {
-		WebDriverWait wait=(WebDriverWait) new WebDriverWait(driver, Duration.ofSeconds(5))
-				.until(ExpectedConditions.visibilityOf(webelement));
+		WebDriverWait wait = new WebDriverWait(driver, 5);
+		wait.until(ExpectedConditions.visibilityOf(webelement));
 	}
 	public void scrolltoElement(WebElement element) {
 		Actions ac=new Actions(driver);
@@ -111,6 +108,7 @@ public class UtilClass {
 
     public void actionClass(){
         Actions action=new Actions(driver);
+
         action.sendKeys(Keys.ENTER).perform();
     }
 
@@ -122,8 +120,25 @@ public class UtilClass {
         JavascriptExecutor js=(JavascriptExecutor)driver;
         js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
     }
-    public void jsScrollToElement(WebElement element) {
-        JavascriptExecutor js=(JavascriptExecutor)driver;
+
+
+
+    public void scrollIntoView(WebElement element) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].scrollIntoView(true);", element);
+    }
+
+    public void jsClick(WebElement element) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].click();", element);
+    }
+
+    public void scrollAndClick(WebElement element) {
+        scrollIntoView(element);
+        element.click();
+    }
+
+    public void pagenation(){
+
     }
 }

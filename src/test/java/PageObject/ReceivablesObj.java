@@ -16,10 +16,10 @@ public class ReceivablesObj {
     By paymentMethod=By.cssSelector("select#paymentMode");
     By receiveAmount=By.cssSelector("input#amountPaid");
     By taxNo=By.cssSelector("input#transactionId");
-    By reciptDate=By.cssSelector("input#receiptDate");
+    By receiptDate =By.cssSelector("input#receiptDate");
     By chargesTypes=By.cssSelector("select#otherChargesType");
     By otherCharges=By.cssSelector("input#otherCharges");
-    By discription=By.cssSelector("textarea#description");
+    By description=By.cssSelector("textarea#description");
     By submitBtn=By.xpath("//button[text()=' Submit ']");
 
 
@@ -51,13 +51,12 @@ public class ReceivablesObj {
 
     }
     public void getMoreEMIDetailsBtn(){
-       WebElement emidet=driver.findElement(moreEMIDetailsBtn);
-       emidet.click();
+       WebElement emiDate =driver.findElement(moreEMIDetailsBtn);
+       emiDate.click();
     }
     public WebElement getPaymentMethod(){
-        WebElement pm=driver.findElement(paymentMethod);
 
-        return pm;
+        return driver.findElement(paymentMethod);
     }
     public void getReceiveAmount(String amount){
        WebElement rec=driver.findElement(receiveAmount);
@@ -68,8 +67,8 @@ public class ReceivablesObj {
         tn.sendKeys(tax);
     }
 
-    public void getReciptDate(String year,String month,String day){
-        WebElement date=driver.findElement(reciptDate);
+    public void getReceiptDate(String year, String month, String day){
+        WebElement date=driver.findElement(receiptDate);
         date.click();
         date.sendKeys(year,month,day);
     }
@@ -82,8 +81,8 @@ public class ReceivablesObj {
         WebElement oc=driver.findElement(otherCharges);
         oc.sendKeys(arg);
     }
-    public void getDiscription(String arg){
-        WebElement disc=driver.findElement(discription);
+    public void getDescription(String arg){
+        WebElement disc=driver.findElement(description);
         disc.sendKeys(arg);
     }
     public void clickSubmitBtn(){

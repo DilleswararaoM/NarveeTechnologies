@@ -1,9 +1,14 @@
 package Hooks;
 
 import java.io.IOException;
-import java.time.Duration;
+import java.sql.DriverManager;
+import java.util.concurrent.TimeUnit;
 
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
 
 import PageObject.PageObjectManager;
 import Utils.ConfigFiles;
@@ -15,6 +20,7 @@ import io.cucumber.java.Scenario;
 public class Hooks {
 	TestSetup testSetup;
 	ConfigFiles config;
+    DriverManager driverManager;
 	public Hooks(TestSetup testSetup) {
 		this.testSetup=testSetup;
 	}
@@ -25,25 +31,29 @@ public class Hooks {
 //		testSetup.driver=new ChromeDriver();
 //		testSetup.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 //		testSetup.driver.get("http://10.10.0.200/lms/#/employer-login");
-		
+
+        System.setProperty("webdriver.chrome.driver", "D:/Users/DELL/Downloads/chromedriver-win64/chromedriver.exe");
 		String browser=testSetup.config.getConfig("browser");
 		//String baseurl=testSetup.config.getConfig("registration.url");
 		
-		//WebDriver driver=null;
+		WebDriver driver=null;
 		switch(browser.toLowerCase()) {
 		case "chrome":
-			System.setProperty("WebDriver.chrome.driver", "E:\\chromedriver.exe");
-			testSetup.driver=new ChromeDriver();
+            WebDriverManager.chromedriver().setup(); // auto-downloads matching driver
+            testSetup.driver = new ChromeDriver();
 			break;	
 		case "opera":
 			System.out.println("opera browser setup");
 			break;
+            default:
+                throw new RuntimeException("Browser not supported: " + browser);
 		}
-		testSetup.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		testSetup.driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 		//testSetup.driver.get(baseurl);
 
         testSetup.driver.manage().window().maximize();
 		//testSetup.initializePOM();
+        //DriverManager.setDriver(null);
 		testSetup.pom = new PageObjectManager(testSetup.driver);
 
 		
@@ -52,9 +62,18 @@ public class Hooks {
 	
 	@After
 	public void tearDown(Scenario scenario) throws ClassCastException, IOException {
-		if(scenario.isFailed()) {
-			testSetup.pom.utilclassobj.screenshotforfails(scenario);
-		}
+//		if(scenario.isFailed()) {
+//			testSetup.pom.utilclassobj.screenshotforfails(scenario);
+//		}
+
+        //adding screen shot to extent report
+        if (scenario.isFailed() && testSetup.driver != null) {
+
+            byte[] screenshot = ((TakesScreenshot) testSetup.driver)
+                    .getScreenshotAs(OutputType.BYTES);
+
+            scenario.attach(screenshot, "image/png", scenario.getName().replaceAll("\\s","_"));
+        }
 		
 		if(testSetup.driver!=null) {
 			testSetup.driver.quit();

@@ -86,10 +86,19 @@ public class EditNBFCObj {
         return driver.findElement(layer);
 
     }
-    public void getCancle(){
+    public void clickCancle(){
         driver.findElement(cancelBtn).click();
     }
-    public void getSubmit(){
+    public void clickSubmit(){
         driver.findElement(submitBtn).click();
+    }
+    
+    public boolean isCompanyDeleted(){
+        try {
+            driver.findElement(createdName);
+            return true; // Company still exists
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            return false; // Company not found - successfully deleted
+        }
     }
 }

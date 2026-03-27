@@ -39,7 +39,8 @@ public class HRM_Add_User {
 
 	@Given("User is Login to the application with email")
 	public void applicationLogin() throws InterruptedException {
-		
+        String url = testSetup.config.prop.getProperty("login.utl");
+        testSetup.driver.get(url);
 		String id= testSetup.config.prop.getProperty("username");
 		//this.loginpage = testSetup.pom.loginpageobj();
 		loginpage.username(id);

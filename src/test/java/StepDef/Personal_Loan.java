@@ -1,5 +1,7 @@
 package StepDef;
 
+import static org.testng.Assert.assertEquals;
+
 import PageObject.PersonalLoanForm;
 import Utils.TestSetup;
 import io.cucumber.java.en.Then;
@@ -45,6 +47,7 @@ public class Personal_Loan {
         personalLoanForm.setMobileNo(null);
         personalLoanForm.setReferralAddress1(null);
         personalLoanForm.setReferralAddress2(null);
-        personalLoanForm.getSubmitButton();
+        personalLoanForm.clickSubmitButton();
     }
+
 }

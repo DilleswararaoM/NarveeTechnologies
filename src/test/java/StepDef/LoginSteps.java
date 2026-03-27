@@ -2,7 +2,6 @@ package StepDef;
 
 import java.time.Duration;
 
-import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -30,8 +29,12 @@ public class LoginSteps {
 //		testSetup.driver=new ChromeDriver();
 //		testSetup.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 //		testSetup.driver.get("http://10.10.0.200/lms/#/employer-login");
+
+        String url = testSetup.config.prop.getProperty("login.utl");
+        testSetup.driver.get(url);
+
 	}
-	@When("User Enter the username ")
+	@When("User Enter the username")
 	public void user_Credentials() throws InterruptedException{
 		//this.loginpage = testSetup.pom.loginpageobj();
 		String id= testSetup.config.prop.getProperty("username");

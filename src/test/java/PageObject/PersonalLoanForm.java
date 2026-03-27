@@ -4,9 +4,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.devtools.idealized.Javascript;
-
-import java.util.NoSuchElementException;
 
 public class PersonalLoanForm {
     WebDriver driver;
@@ -101,12 +98,9 @@ public class PersonalLoanForm {
         js.executeScript("arguments[0].style.display='block';", st);
         st.sendKeys(Doc);
     }
-    public void getSaveAndContinue(){
+    public WebElement getSaveAndContinue(){
 
-        WebElement element=driver.findElement(save);
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].scrollIntoView(true);", element);
-        element.click();
+        return driver.findElement(save);
     }
 
     //References module element locators
@@ -115,7 +109,7 @@ public class PersonalLoanForm {
     By repayableMode=By.cssSelector("select#repaymentMode");
     By fullName=By.cssSelector("input#fullName-0");
     By knownYears=By.cssSelector("input#knownForYears-0");
-    By relation=By.cssSelector("input#relation-0");
+    By relation=By.cssSelector("select#relation-0");
     By mobileNo=By.cssSelector("input#mobile-0");
     By referralAddress1 =By.cssSelector("textarea#address1");
     By referralAddress2=By.cssSelector("textarea#address2");
@@ -150,10 +144,10 @@ public class PersonalLoanForm {
     public void setReferralAddress2(String address){
         driver.findElement(referralAddress2).sendKeys(address);
     }
-    public void getPreviousButton(){
+    public void clickPreviousButton(){
         driver.findElement(previous).click();
     }
-    public void getSubmitButton(){
+    public void clickSubmitButton(){
         driver.findElement(submitBtn).click();
     }
 
@@ -168,10 +162,39 @@ public class PersonalLoanForm {
         driver.findElement(goBack).click();
     }
 
+    By profileBtn=By.cssSelector("i.fas.fa-user.user-icon");
+    By updateProfile=By.xpath("//ul[@aria-labelledby='userDropdown']/li/button[contains(text(),' Update Profile ')]");
+    By logOut=By.xpath("//ul[@aria-labelledby='userDropdown']/li/button[contains(text(),' Logout ')]");
 
-
+    public void profileButton(){
+        driver.findElement(profileBtn).click();
+    }
+    public void  getUpdateProfileButton(){
+        driver.findElement(updateProfile).click();
+    }
+    public void getLogOutButton(){
+        driver.findElement(logOut).click();
+    }
 
     //      //div[@class='section']//div[@class='row']//div[1]//div[1]//div[1]
     //      form-control d-flex align-items-center justify-content-between px-2
 
+    By employerLogin=By.xpath("//a[contains(text(),'Login here')]");
+    public void getEmployerLogin(){
+        driver.findElement(employerLogin).click();
+    }
+
+    By loans=By.xpath("//a[contains(text(),'Loans')]");
+    By loanAppNum=By.xpath("//tbody/tr[1]/td[2]");
+    By errorMessage=By.cssSelector("[role='alert']");
+    
+    public WebElement getLoanAppNum(){
+       return driver.findElement(loanAppNum);
+    }
+    public void getLoans(){
+        driver.findElement(loans).click();
+    }
+    public String getErrorMessage(){
+        return driver.findElement(errorMessage).getText();
+    }
 }

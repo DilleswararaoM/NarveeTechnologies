@@ -52,11 +52,11 @@ public class AddChequeObj {
         WebElement r=driver.findElement(remarks);
         r.sendKeys(rmk);
      }
-     public void getCancelBtn(){
+     public void clickCancelBtn(){
         WebElement cnls=driver.findElement(cancelBtn);
         cnls.click();
      }
-     public void getSubmitBtn(){
+     public void clickSubmitBtn(){
        WebElement sub=driver.findElement(submitBtn);
        sub.click();
      }

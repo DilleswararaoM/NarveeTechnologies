@@ -14,7 +14,7 @@ public class WriteExcel {
     public static void writeData(
             String filePath,
             String sheetName,
-            int rowNum,
+           // int rowNum,
             int colNum,
             String value) {
 
@@ -37,10 +37,14 @@ public class WriteExcel {
                 sheet = workbook.createSheet(sheetName);
             }
 
-            Row row = sheet.getRow(rowNum);
-            if (row == null) {
-                row = sheet.createRow(rowNum);
-            }
+//            for(int i=rowNum;i>=rowNum+1;i++) {
+//
+//            }
+            int nextRowNum = sheet.getLastRowNum() + 1;
+            Row row =sheet.createRow(nextRowNum);
+//            if (row == null) {
+//                row = sheet.createRow(rowNum);
+//            }
 
             Cell cell = row.getCell(colNum);
             if (cell == null) {

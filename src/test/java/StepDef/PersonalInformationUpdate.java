@@ -56,8 +56,8 @@ public class PersonalInformationUpdate {
     }
     @Then("Submit the form")
     public void submitTheForm() throws InterruptedException {
-        utilClass.scrolltoElement(presaleInfoUpdateObj.getSubmitBtn());
-        presaleInfoUpdateObj.getSubmitBtn().click();
+        utilClass.scrolltoElement(presaleInfoUpdateObj.clickSubmitBtn());
+        presaleInfoUpdateObj.clickSubmitBtn().click();
 
         Thread.sleep(3000);
     }

@@ -71,10 +71,10 @@ public class PresaleInfoUpdateObj{
         ad.clear();
         ad.sendKeys(aadhaarNumber);
     }
-    public void setCancelBtn(){
+    public void clickCancelBtn(){
         driver.findElement(cancelBtn).click();
     }
-    public WebElement getSubmitBtn(){
+    public WebElement clickSubmitBtn(){
        return driver.findElement(submit);
 
     }

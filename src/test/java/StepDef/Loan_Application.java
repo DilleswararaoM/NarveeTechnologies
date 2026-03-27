@@ -22,9 +22,11 @@ public class Loan_Application {
     }
     @Given("User is on the loans page")
     public void userIsOnTheLoansPage() throws InterruptedException {
-        String id=testSetup.config.prop.getProperty("username");
-
-        applicationObj.username(id);
+        //String id=testSetup.config.prop.getProperty("username");
+        String url = testSetup.config.prop.getProperty("login.utl");
+        testSetup.driver.get(url);
+        String username=testSetup.config.prop.getProperty("username");
+        applicationObj.username(username);
         applicationObj.LoginButton();
         applicationObj.verifyOtp();
         applicationObj.getLoans();

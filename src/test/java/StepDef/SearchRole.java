@@ -21,7 +21,8 @@ public class SearchRole {
     }
     @Given("User is on lms login page")
     public void rolesloginPage() throws InterruptedException {
-
+        String url = testSetup.config.prop.getProperty("login.utl");
+        testSetup.driver.get(url);
         String id=testSetup.config.prop.getProperty("username");
         rolesObj.username(id);
         rolesObj.LoginButton();

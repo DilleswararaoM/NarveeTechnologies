@@ -1,6 +1,6 @@
 package Utils;
 
-import java.time.Duration;
+import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -17,8 +17,8 @@ public class BaseTest {
 		if (driver == null) {
 			System.setProperty("webDriver.chrome.driver", "E:\\chromedriver");
 			driver = new ChromeDriver();
-			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-			driver.get("http://10.10.0.200/lms/#/employer-login");
+			driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+			//driver.get("http://10.10.0.200/lms/#/employer-login");
 		}
 		return driver;
 	}

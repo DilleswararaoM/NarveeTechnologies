@@ -15,7 +15,6 @@ public class ConfigFiles {
 		
 	}
 	public String getConfig(String key) {
-		String value=prop.getProperty(key);
-			return value;
+        return prop.getProperty(key);
 	}
 }

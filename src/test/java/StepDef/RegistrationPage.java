@@ -4,12 +4,10 @@ import PageObject.RegistrationObj;
 import Utils.ExcelReader;
 import Utils.TestSetup;
 import Utils.UtilClass;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.WebDriver;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -37,7 +35,7 @@ public class RegistrationPage {
 
     @And("Click on the register")
     public void clickOnTheRegister() {
-
+        registrationObj.clickRegisterLink();
     }
 
     @When("Enter All the details of the customer to registration")
@@ -70,6 +68,6 @@ public class RegistrationPage {
 
     @Then("click on register")
     public void clickOnRegister() {
-        registrationObj.getSubmitBtn();
+        registrationObj.clickSubmitBtn();
     }
 }

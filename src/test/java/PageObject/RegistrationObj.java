@@ -20,6 +20,13 @@ public class RegistrationObj {
     By occupation =By.id("occupation");
     By loanRequired=By.id("loanRequired");
     By submitBtn=By.cssSelector("button[type='submit']");
+    By registerLink=By.linkText("Register");
+
+    // ...existing code...
+
+    public void clickRegisterLink() {
+        driver.findElement(registerLink).click();
+    }
 
     public void setFirstName(String firstname) {
         driver.findElement(firstName).sendKeys(firstname);
@@ -48,7 +55,7 @@ public class RegistrationObj {
     public void setLoanRequired(String LoanRequired) {
         driver.findElement(loanRequired).sendKeys(LoanRequired);
     }
-    public void getSubmitBtn() {
+    public void clickSubmitBtn() {
          driver.findElement(submitBtn).click();
     }
 

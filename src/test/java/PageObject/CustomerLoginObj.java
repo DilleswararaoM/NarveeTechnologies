@@ -8,10 +8,11 @@ public class CustomerLoginObj {
     public CustomerLoginObj(WebDriver driver) {
         this.driver = driver;
     }
-    By id=By.cssSelector("input#usernameOrMobile");
-    By password=By.cssSelector("input#password");
-    By forgotPasswordBtn =By.cssSelector("a.forgot-link");
-    By loginBtn=By.cssSelector("button.btn.btn-primary");
+    By id=By.cssSelector("input#email");
+    By password=By.cssSelector("input#otp");
+    By errorMessage=By.cssSelector("[role='alert']");
+    //By forgotPasswordBtn =By.cssSelector("a.forgot-link");
+    By loginBtn=By.cssSelector("button.btn.btn-success");
 
     public void loginId(String email){
         driver.findElement(id).sendKeys(email);
@@ -20,10 +21,13 @@ public class CustomerLoginObj {
         driver.findElement(password).sendKeys(Password);
     }
     public void setForgotPasswordBtn(){
-        driver.findElement(forgotPasswordBtn).click();
+        //driver.findElement(forgotPasswordBtn).click();
     }
-    public void  getLoginBtn(){
+    public void clickLoginBtn(){
         driver.findElement(loginBtn).click();
+    }
+    public String getErrorMessage(){
+        return driver.findElement(errorMessage).getText();
     }
 
 }

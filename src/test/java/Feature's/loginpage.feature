@@ -4,7 +4,7 @@ Feature: Login to the application and add a user
 Background:
 
     Given Employee on the login page
-     When User Enter the userame
+     When User Enter the username
      #"dilleswararaomodalavalasa@gmail.com"
 
  @Login

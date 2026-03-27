@@ -26,7 +26,8 @@ public class Pre_Sale {
 
     @Given("User in on Login page")
     public void userInOnLoginPage() {
-
+        String url = testSetup.config.prop.getProperty("login.utl");
+        testSetup.driver.get(url);
     }
     @Given("Enter username and click on login")
     public void enter_username_and_click_on_login() throws InterruptedException {

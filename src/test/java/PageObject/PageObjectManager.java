@@ -58,6 +58,7 @@ public class PageObjectManager {
     RegistrationObj registrationObj;
     CustomerLoginObj customerLoginObj;
     PersonalLoanForm personalLoanForm;
+    Physical_Verification physical_verification;
     
 
     public PageObjectManager(WebDriver driver) {
@@ -211,6 +212,13 @@ public class PageObjectManager {
             personalLoanForm=new PersonalLoanForm(driver);
         }
         return personalLoanForm;
+    }
+
+    public Physical_Verification physical_verification() {
+        if (physical_verification == null) {
+            physical_verification = new Physical_Verification(driver);
+        }
+        return physical_verification;
     }
 //	public ExcelReader excelReader(String string) {
 //		if (excelReader == null) {

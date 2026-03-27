@@ -45,7 +45,7 @@ public class ExcelReader {
 //            data.put(key, value);
 //        }
 //
-//        workbook.close();                 
+//        workbook.close();
 //        fis.close();
 //
 //        return data;
@@ -63,7 +63,7 @@ public class ExcelReader {
                 fis.close();
                 throw new IllegalArgumentException("Row " + rowNum + " does not exist in sheet " + sheetName);
             }
-
+            //checking for header
             for (int i = 0; i < row.getLastCellNum(); i++) {
                 Row headerRow = sheet.getRow(0);
                 if (headerRow == null) {
@@ -145,4 +145,89 @@ public class ExcelReader {
 //        default:
 //            return "";
 //        }	}
+
+    //this code is not working for read last cell value
+    public static String getLastApplicationNumber(String filePath, String sheetName) {
+        try (FileInputStream fis = new FileInputStream(filePath);
+             Workbook workbook = WorkbookFactory.create(fis)) {
+
+            Sheet sheet = workbook.getSheet(sheetName);
+            if (sheet == null) {
+                return null; // Sheet doesn't exist
+            }
+
+            // Get the last row index
+            int lastRowNum = sheet.getLastRowNum();
+            if (lastRowNum < 0) {
+                return null; // Sheet is empty
+            }
+
+            // Get the last row
+            Row lastRow = sheet.getRow(lastRowNum);
+            if (lastRow == null) {
+                return null; // No data in last row
+            }
+
+            // Get column 1 (Application Number) from the last row
+            Cell appNumberCell = lastRow.getCell(0);
+            if (appNumberCell == null) {
+                return null;
+            }
+
+            return appNumberCell.getStringCellValue(); // or getCellValueAsString(appNumberCell) for safer conversion
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to read last application number", e);
+        }
+    }
+
+    // Helper method (if cell type varies)
+    private static String getCellValueAsString(Cell cell) {
+        if (cell == null) return null;
+
+        switch (cell.getCellType()) {
+            case STRING: return cell.getStringCellValue();
+            case NUMERIC: return String.valueOf((long) cell.getNumericCellValue());
+            default: return null;
+        }
+    }
+
+
+    //2nd approach
+//    public static String getLastApplicationNumber(String filePath, String sheetName) {
+//        try (FileInputStream fis = new FileInputStream(filePath);
+//             Workbook workbook = WorkbookFactory.create(fis)) {
+//
+//            Sheet sheet = workbook.getSheet(sheetName);
+//            if (sheet == null) return null;
+//
+//            for (int i = sheet.getLastRowNum(); i >= 0; i--) {
+//                Row row = sheet.getRow(i);
+//                if (row == null) continue;
+//
+//                Cell cell = row.getCell(0);
+//                if (cell == null) continue;
+//
+//                return getCellValueAsString(cell);
+//            }
+//            return null;
+//
+//        } catch (Exception e) {
+//            throw new RuntimeException("Failed to read last application number", e);
+//        }
+//    }
+//    private static String getCellValueAsString(Cell cell) {
+//        switch (cell.getCellType()) {
+//            case STRING:
+//                return cell.getStringCellValue().trim();
+//            case NUMERIC:
+//                return String.valueOf((long) cell.getNumericCellValue());
+//            case FORMULA:
+//                return cell.getCellFormula();
+//            default:
+//                return null;
+//        }
+//    }
+
+
 }
